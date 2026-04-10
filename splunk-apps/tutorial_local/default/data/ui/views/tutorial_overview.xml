@@ -1,0 +1,91 @@
+<dashboard version="1.1">
+  <label>Tutorial Overview</label>
+  <description>Simple dashboard for learning Splunk with sample application logs.</description>
+  <row>
+    <panel>
+      <single>
+        <title>Total Events</title>
+        <search>
+          <query>index=main sourcetype=tutorial_access | stats count as total_events</query>
+          <earliest>-24h@h</earliest>
+          <latest>now</latest>
+        </search>
+        <option name="drilldown">none</option>
+      </single>
+    </panel>
+    <panel>
+      <single>
+        <title>Error Events</title>
+        <search>
+          <query>index=main sourcetype=tutorial_access level=ERROR | stats count as error_events</query>
+          <earliest>-24h@h</earliest>
+          <latest>now</latest>
+        </search>
+        <option name="drilldown">none</option>
+      </single>
+    </panel>
+    <panel>
+      <single>
+        <title>Average Duration (ms)</title>
+        <search>
+          <query>index=main sourcetype=tutorial_access | stats avg(duration_ms) as avg_duration_ms | eval avg_duration_ms=round(avg_duration_ms,2)</query>
+          <earliest>-24h@h</earliest>
+          <latest>now</latest>
+        </search>
+        <option name="drilldown">none</option>
+      </single>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <chart>
+        <title>Events Over Time by Level</title>
+        <search>
+          <query>index=main sourcetype=tutorial_access | timechart span=1m count by level</query>
+          <earliest>-24h@h</earliest>
+          <latest>now</latest>
+        </search>
+        <option name="charting.chart">line</option>
+        <option name="charting.legend.placement">right</option>
+      </chart>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <chart>
+        <title>Top Endpoints</title>
+        <search>
+          <query>index=main sourcetype=tutorial_access | stats count by endpoint | sort - count | head 10</query>
+          <earliest>-24h@h</earliest>
+          <latest>now</latest>
+        </search>
+        <option name="charting.chart">bar</option>
+      </chart>
+    </panel>
+    <panel>
+      <chart>
+        <title>Status Code Distribution</title>
+        <search>
+          <query>index=main sourcetype=tutorial_access | stats count by status | sort status</query>
+          <earliest>-24h@h</earliest>
+          <latest>now</latest>
+        </search>
+        <option name="charting.chart">pie</option>
+      </chart>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <table>
+        <title>Recent Errors</title>
+        <search>
+          <query>index=main sourcetype=tutorial_access level=ERROR | table _time service endpoint status duration_ms user_id | sort - _time</query>
+          <earliest>-24h@h</earliest>
+          <latest>now</latest>
+        </search>
+        <option name="drilldown">none</option>
+        <option name="count">10</option>
+      </table>
+    </panel>
+  </row>
+</dashboard>

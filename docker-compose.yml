@@ -1,0 +1,24 @@
+services:
+  splunk:
+    image: ${SPLUNK_IMAGE}
+    container_name: ${SPLUNK_CONTAINER_NAME}
+    restart: unless-stopped
+    environment:
+      SPLUNK_START_ARGS: --accept-license
+      SPLUNK_GENERAL_TERMS: ${SPLUNK_GENERAL_TERMS}
+      SPLUNK_PASSWORD: ${SPLUNK_PASSWORD}
+      SPLUNK_HEC_TOKEN: ${SPLUNK_HEC_TOKEN}
+      SPLUNK_LICENSE_URI: ${SPLUNK_LICENSE_URI}
+    ports:
+      - "${SPLUNK_WEB_PORT}:8000"
+      - "${SPLUNK_HEC_PORT}:8088"
+      - "${SPLUNK_MGMT_PORT}:8089"
+    volumes:
+      - splunk-etc:/opt/splunk/etc
+      - splunk-var:/opt/splunk/var
+      - ./sample-data:/tutorial-data:ro
+      - ./splunk-apps:/tutorial-apps:ro
+
+volumes:
+  splunk-etc:
+  splunk-var:
