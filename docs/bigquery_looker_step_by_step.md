@@ -21,6 +21,12 @@
 - Looker Studio が利用できる
 - 学習用ログを CSV 形式で用意できている
 
+事前のGCPにアクセスできていること
+- [https://cloud.google.com/?hl=ja]
+
+![事前準備](./images/gcp-top.png)
+
+
 想定する CSV の列:
 
 ```text
