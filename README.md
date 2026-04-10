@@ -91,6 +91,9 @@ Splunk Web に以下でアクセスします。
 
 - `Apps > Tutorial Local > Tutorial Overview`
 
+![splunk top画面](./docs/images/splunk_top_app_select.png)
+
+
 ## 停止方法
 
 停止:
